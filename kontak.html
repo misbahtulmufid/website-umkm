@@ -4,37 +4,38 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Kontak - Kopi Tani Laras</title>
+
     <link rel="stylesheet" href="css/style.css" />
+
     <script src="js/form.js" defer></script>
+    <script src="js/newsletter.js" defer></script>
     <script src="js/app.js" defer></script>
   </head>
 
   <body>
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="index.html" class="brand">
+        <img src="images/logo.png" alt="Logo Kopi Tani Laras" />
+      </a>
 
-<nav class="nav" aria-label="Navigasi utama">
-  <a href="index.html" class="brand">
-    <img src="images/logo.png" alt="Logo Kopi Tani Laras" />
-  </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        ☰
+      </button>
 
-<button
-  class="menu-toggle"
-  type="button"
-  aria-label="Buka menu navigasi"
-  aria-expanded="false"
-  aria-controls="nav-links"
->
-  ☰
-</button>
-
-  <div class="nav-links" id="nav-links">
-    <a href="index.html">Beranda</a>
-    <a href="tentang.html">Tentang Kami</a>
-    <a href="produk.html">Produk</a>
-    <a href="galeri.html">Galeri</a>
-    <a href="kontak.html">Kontak</a>
-  </div>
-</nav>
-
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Beranda</a>
+        <a href="tentang.html">Tentang Kami</a>
+        <a href="produk.html">Produk</a>
+        <a href="galeri.html">Galeri</a>
+        <a href="kontak.html">Kontak</a>
+      </div>
+    </nav>
 
     <main class="page">
       <h1>Kontak Kopi Tani Laras</h1>
@@ -43,7 +44,11 @@
         Silakan kirim pertanyaan tentang produk, pesanan, atau kerja sama.
       </p>
 
-      <form id="form-kontak" action="#" method="post">
+      <p id="form-feedback" class="form-feedback" aria-live="polite">
+        Silakan lengkapi form kontak.
+      </p>
+
+      <form id="form-kontak" action="#" method="post" novalidate>
 
         <div class="field">
           <label for="nama">Nama lengkap</label>
@@ -54,7 +59,9 @@
             autocomplete="name"
             required
             minlength="3"
+            aria-describedby="nama-error"
           />
+          <p id="nama-error" class="field-error" aria-live="polite"></p>
         </div>
 
         <div class="field">
@@ -65,7 +72,9 @@
             type="email"
             autocomplete="email"
             required
+            aria-describedby="email-error"
           />
+          <p id="email-error" class="field-error" aria-live="polite"></p>
         </div>
 
         <div class="field">
@@ -75,74 +84,63 @@
             name="telepon"
             type="tel"
             autocomplete="tel"
+            pattern="08[0-9]{8,11}"
+            aria-describedby="telepon-error"
           />
+          <p id="telepon-error" class="field-error" aria-live="polite"></p>
         </div>
 
         <fieldset class="waktu-pilihan">
           <legend>Preferensi waktu konfirmasi</legend>
 
           <div class="field">
-            <input
-              id="pagi"
-              name="waktu"
-              type="radio"
-              value="Pagi"
-            />
+            <input id="pagi" name="waktu" type="radio" value="Pagi" />
             <label for="pagi">Pagi</label>
           </div>
 
           <div class="field">
-            <input
-              id="siang"
-              name="waktu"
-              type="radio"
-              value="Siang"
-            />
+            <input id="siang" name="waktu" type="radio" value="Siang" />
             <label for="siang">Siang</label>
           </div>
 
           <div class="field">
-            <input
-              id="sore"
-              name="waktu"
-              type="radio"
-              value="Sore"
-            />
+            <input id="sore" name="waktu" type="radio" value="Sore" />
             <label for="sore">Sore</label>
           </div>
 
           <div class="field">
-            <input
-              id="malam"
-              name="waktu"
-              type="radio"
-              value="Malam"
-            />
+            <input id="malam" name="waktu" type="radio" value="Malam" />
             <label for="malam">Malam</label>
           </div>
         </fieldset>
 
-       <div class="field">
-        <label for="paket">Paket dan ukuran</label>
-        <select id="paket" name="paket" required>
-          <option value="">-- Pilih paket dan ukuran --</option>
-          <option value="Kopi Tubruk Robusta Natural - 250 gram">
-            Kopi Tubruk Robusta Natural - 250 gram
-          </option>
-          <option value="Kopi Tubruk Robusta Natural - 500 gram">
-            Kopi Tubruk Robusta Natural - 500 gram
-          </option>
-          <option value="Kopi Tubruk Robusta Wine - 250 gram">
-            Kopi Tubruk Robusta Wine - 250 gram
-          </option>
-          <option value="Kopi Tubruk Robusta Wine - 500 gram">
-            Kopi Tubruk Robusta Wine - 500 gram
-          </option>
-        </select>
-      </div>
+        <div class="field">
+          <label for="paket">Paket dan ukuran</label>
+          <select
+            id="paket"
+            name="paket"
+            required
+            aria-describedby="paket-error"
+          >
+            <option value="">-- Pilih paket dan ukuran --</option>
+            <option value="Kopi Tubruk Robusta Natural - 250 gram">
+              Kopi Tubruk Robusta Natural - 250 gram
+            </option>
+            <option value="Kopi Tubruk Robusta Natural - 500 gram">
+              Kopi Tubruk Robusta Natural - 500 gram
+            </option>
+            <option value="Kopi Tubruk Robusta Wine - 250 gram">
+              Kopi Tubruk Robusta Wine - 250 gram
+            </option>
+            <option value="Kopi Tubruk Robusta Wine - 500 gram">
+              Kopi Tubruk Robusta Wine - 500 gram
+            </option>
+          </select>
+          <p id="paket-error" class="field-error" aria-live="polite"></p>
+        </div>
 
-      <fieldset class="topik-pilihan">
-        <legend>Topik yang ingin ditanyakan</legend>
+        <fieldset class="topik-pilihan" aria-describedby="topik-error">
+          <legend>Topik yang ingin ditanyakan</legend>
 
           <div class="field">
             <input
@@ -174,6 +172,8 @@
             />
             <label for="kerja-sama">Kerja sama</label>
           </div>
+
+          <p id="topik-error" class="field-error" aria-live="polite"></p>
         </fieldset>
 
         <div class="field">
@@ -183,24 +183,92 @@
             name="pesan"
             rows="5"
             required
-            minlength="10"
+            minlength="20"
+            aria-describedby="pesan-error"
           ></textarea>
+          <p id="pesan-error" class="field-error" aria-live="polite"></p>
+        </div>
 
-<div class="form-actions">
-  <button type="submit">Tampilkan Preview</button>
-</div>
+        <div class="field">
+          <input
+            id="setuju"
+            name="setuju"
+            type="checkbox"
+            required
+            aria-describedby="setuju-error"
+          />
+          <label for="setuju">
+            Saya menyetujui data ini digunakan untuk preview form.
+          </label>
+          <p id="setuju-error" class="field-error" aria-live="polite"></p>
+        </div>
 
+        <div class="form-actions">
+          <button type="submit">Tampilkan Preview</button>
+          <button type="reset" class="button-secondary">Reset Form</button>
+        </div>
       </form>
+
+      <section class="panel-preferensi" aria-labelledby="preferensi-title">
+        <h2 id="preferensi-title">Preferensi Kontak</h2>
+
+        <p id="preferensi-status" aria-live="polite">
+          Preferensi belum disimpan.
+        </p>
+
+        <div class="field">
+          <label for="preferensi-paket">Paket favorit</label>
+          <select id="preferensi-paket">
+            <option value="">-- Pilih paket favorit --</option>
+            <option value="Natural">Robusta Natural</option>
+            <option value="Wine">Robusta Wine</option>
+          </select>
+        </div>
+
+        <fieldset>
+          <legend>Channel kontak favorit</legend>
+
+          <div class="field">
+            <input
+              id="channel-email"
+              type="checkbox"
+              value="Email"
+              name="channel"
+            />
+            <label for="channel-email">Email</label>
+          </div>
+
+          <div class="field">
+            <input
+              id="channel-whatsapp"
+              type="checkbox"
+              value="WhatsApp"
+              name="channel"
+            />
+            <label for="channel-whatsapp">WhatsApp</label>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="button" id="simpan-preferensi">
+            Simpan Preferensi
+          </button>
+
+          <button type="button" id="hapus-preferensi" class="button-secondary">
+            Hapus Preferensi
+          </button>
+        </div>
+      </section>
 
       <section aria-labelledby="preview-title">
         <h2 id="preview-title">Preview Data</h2>
 
-        <pre id="preview-form" aria-live="polite">Data form akan muncul setelah tombol dikirim.</pre>
+        <pre id="preview-form" aria-live="polite">Data form akan muncul setelah form valid.</pre>
       </section>
     </main>
+
     <footer class="footer">
-  <p>&copy; 2026 Kopi Tani Laras - Batang, Jawa Tengah</p>
-</footer>
-<script src="js/script.js"></script>
-</body>
+      <p>&copy; 2026 Kopi Tani Laras - Batang, Jawa Tengah</p>
+    </footer>
+  </body>
 </html>

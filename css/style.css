@@ -635,6 +635,8 @@ fieldset {
 }
 
 .js-product-card {
+  width: 100%;
+  max-width: 320px;
   padding: 20px;
   border: 1px solid #e2d2c2;
   border-radius: 14px;
@@ -712,4 +714,47 @@ fieldset {
   background: #f6f0e8;
   color: #6f3b1f;
   text-align: center;
+}
+
+.field-error,
+.form-feedback {
+  margin: 0;
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+.field-error {
+  min-height: 1.4rem;
+  font-size: 0.9rem;
+}
+
+[aria-invalid="true"] {
+  border-color: #b91c1c !important;
+  box-shadow: 0 0 0 3px rgb(185 28 28 / 15%);
+}
+
+.form-feedback.success {
+  color: #166534;
+}
+
+.panel-preferensi {
+  margin-top: 24px;
+  padding: 20px;
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.button-secondary {
+  color: var(--color-text);
+  background: #e7ded5;
+  border: 1px solid var(--color-border);
+}
+
+#preview-form {
+  overflow-wrap: anywhere;
+}
+
+fieldset[aria-invalid="true"] {
+  border-color: #b91c1c;
 }
