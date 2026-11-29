@@ -1,0 +1,34 @@
+[
+  {
+    "id": "kopi-robusta-natural",
+    "nama": "Kopi Tubruk Robusta Natural",
+    "kategori": "Kopi",
+    "harga": 20000,
+    "stok": 20,
+    "unggulan": true
+  },
+  {
+    "id": "kopi-robusta-wine",
+    "nama": "Kopi Tubruk Robusta Wine",
+    "kategori": "Kopi",
+    "harga": 22000,
+    "stok": 0,
+    "unggulan": true
+  },
+  {
+    "id": "kopi-arabika",
+    "nama": "Kopi Arabika",
+    "kategori": "Kopi",
+    "harga": 50000,
+    "stok": 12,
+    "unggulan": false
+  },
+  {
+    "id": "paket-kopi-tani-laras",
+    "nama": "Paket Kopi Tani Laras (3 varian)",
+    "kategori": "Bundling",
+    "harga": 45000,
+    "stok": 8,
+    "unggulan": false
+  }
+]
