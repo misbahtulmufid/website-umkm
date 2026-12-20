@@ -58,7 +58,7 @@ https://github.com/misbahtulmufid/website-umkm
 
 ## Live Website
 
-Akan ditambahkan setelah proses deployment GitHub Pages selesai.
+https://misbahtulmufid.github.io/website-umkm/
 
 ## Quality Assurance
 
